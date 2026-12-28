@@ -1,0 +1,5 @@
+TaskToDo/
+*.py[cod]
+venv/
+.venv/
+.env
