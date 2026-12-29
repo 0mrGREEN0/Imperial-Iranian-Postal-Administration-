@@ -3,6 +3,8 @@ import tkinter as tk
 from tkinter import ttk
 from package_manager import*
 from tkinter import messagebox
+from PIL import Image
+import os
 def creat_window():
     win=ctk.CTk()
     ctk.set_appearance_mode("light")
@@ -16,7 +18,7 @@ def panned_window(win):
     pan.pack(fill="both",expand=True)
     return pan
 def left_frame(pan):
-    frame=ctk.CTkFrame(pan,fg_color="#173D32",width=220,corner_radius=0)
+    frame=ctk.CTkFrame(pan,fg_color="#173D32",width=240,corner_radius=0)
     pan.add(frame)
     return frame
 def right_frame(pan):
@@ -24,19 +26,29 @@ def right_frame(pan):
     pan.add(frame)
     return frame
 def sidebar_title(sidebar):
-    title=ctk.CTkLabel(sidebar,text="PACKAGE MANAGER",text_color="#FFFFFF",font=("Arial",18,"bold"))
-    title.pack(pady=35)
+    logo=ctk.CTkLabel(sidebar,text="📦",font=("Arial",35))
+    logo.pack(pady=(30,5))
+    title=ctk.CTkLabel(sidebar,text="PACKAGE MANAGER",text_color="#FFFFFF",font=("Arial",19,"bold"))
+    title.pack(pady=5)
+    subtitle=ctk.CTkLabel(sidebar,text="PACKAGE TRACKING SYSTEM",text_color="#AFC8BC",font=("Arial",9))
+    subtitle.pack(pady=(0,20))
+    line=ctk.CTkFrame(sidebar,height=2,fg_color="#28604D")
+    line.pack(fill="x",padx=20)
     return title
 def sidebar_buttons(sidebar):
-    dashboard_btn=ctk.CTkButton(sidebar,text="DashBoard",hover_color="#65984b",fg_color="#44a713",corner_radius=10)
-    dashboard_btn.pack(pady=10)
-    packages_btn=ctk.CTkButton(sidebar,text="Packages",hover_color="#65984b",fg_color="#44a713",corner_radius=10)
-    packages_btn.pack(pady=10,padx=15)
-    register_btn=ctk.CTkButton(sidebar,text="Register Package",hover_color="#65984b",fg_color="#44a713",corner_radius=10)
-    register_btn.pack(pady=10,padx=15)
-    search_btn=ctk.CTkButton(sidebar,text="Search Package",hover_color="#65984b",fg_color="#44a713",corner_radius=10)
-    search_btn.pack(pady=10,padx=15)
+    dashboard_btn=ctk.CTkButton(sidebar,text="🏠   Dashboard",width=205,height=45,anchor="w",font=("Arial",14),text_color="#FFFFFF",fg_color="#205344",hover_color="#26966B",corner_radius=10)
+    dashboard_btn.pack(pady=7,padx=15)
+    packages_btn=ctk.CTkButton(sidebar,text="📦   Packages",width=205,height=45,anchor="w",font=("Arial",14),text_color="#FFFFFF",fg_color="#205344",hover_color="#26966B",corner_radius=10)
+    packages_btn.pack(pady=7,padx=15)
+    register_btn=ctk.CTkButton(sidebar,text="➕   Register Package",width=205,height=45,anchor="w",font=("Arial",14),text_color="#FFFFFF",fg_color="#205344",hover_color="#26966B",corner_radius=10)
+    register_btn.pack(pady=7,padx=15)
+    search_btn=ctk.CTkButton(sidebar,text="🔎   Search Package",width=205,height=45,anchor="w",font=("Arial",14),text_color="#FFFFFF",fg_color="#205344",hover_color="#26966B",corner_radius=10)
+    search_btn.pack(pady=7,padx=15)
     return dashboard_btn,packages_btn,register_btn,search_btn
+def activated_button(active_btn,buttons):
+    for i in buttons:
+        i.configure(fg_color="#205344")
+    active_btn.configure(fg_color="#26966B")
 def main_header(main_frame):
     header=ctk.CTkFrame(main_frame,fg_color="#FFFFFF",height=80,corner_radius=12)
     header.pack(fill="x",padx=25,pady=20)
@@ -129,7 +141,6 @@ def packages_title(section):
     title=ctk.CTkLabel(section,text="Recent Packages",text_color="#173D32",font=("Arial",20,"bold"))
     title.pack(anchor="w",padx=20,pady=20)
     return title
-
 def packages_table(section):
     style=ttk.Style()
     style.theme_use("clam")

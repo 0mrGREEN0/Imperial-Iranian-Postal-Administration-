@@ -55,10 +55,11 @@ def main():
     back_btn.configure(command=lambda:switch_page(dashboard_page,pages))
     sidebar_title(sidebar)
     dashboard_btn,packages_btn,register_btn,search_btn=sidebar_buttons(sidebar)
-    dashboard_btn.configure(command=lambda:switch_page(dashboard_page,pages))
-    packages_btn.configure(command=lambda:switch_page(packages_page,pages))
-    register_btn.configure(command=lambda:switch_page(register_page,pages))
-    search_btn.configure(command=lambda:switch_page(search_page1,pages))
+    dashboard_btn.configure(command=lambda:(switch_page(dashboard_page,pages),activated_button(dashboard_btn,buttons)))
+    packages_btn.configure(command=lambda:(switch_page(packages_page,pages),activated_button(packages_btn,buttons)))
+    register_btn.configure(command=lambda:(switch_page(register_page,pages),activated_button(register_btn,buttons)))
+    search_btn.configure(command=lambda:(switch_page(search_page1,pages),activated_button(search_btn,buttons)))
+    buttons=[dashboard_btn,packages_btn,register_btn,search_btn]
     win.mainloop()
 def switch_page(new,pages):
     for i in pages:
