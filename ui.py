@@ -1,7 +1,7 @@
 import customtkinter as ctk
 import tkinter as tk
 from tkinter import ttk
-from package_manager import*
+from client import*
 from tkinter import messagebox
 from PIL import Image
 import os
@@ -26,7 +26,7 @@ def right_frame(pan):
     pan.add(frame)
     return frame
 def sidebar_title(sidebar):
-    logo=ctk.CTkLabel(sidebar,text="📦",font=("Arial",35))
+    logo=ctk.CTkLabel(sidebar,text="📦",text_color="#FFFFFF",font=("Arial",35))
     logo.pack(pady=(30,5))
     title=ctk.CTkLabel(sidebar,text="PACKAGE MANAGER",text_color="#FFFFFF",font=("Arial",19,"bold"))
     title.pack(pady=5)
@@ -445,3 +445,29 @@ def save_status(win,tabe,all_packages_table,refresh_dashboard,package_id,trackin
     refresh_dashboard()
     win.destroy()
     messagebox.showinfo("Update Successful","Package Status Updated Successfully!")
+def server_offline_page(master):
+    page=ctk.CTkFrame(master,fg_color="#F5F7F5")
+    icon=ctk.CTkLabel(page,text=" ⚠️ ",font=("Arial",65))
+    icon.pack(pady=(100,15))
+    title=ctk.CTkLabel(page,text="SERVER CONNECTION FAILED!",font=("Arial",25,"bold"),text_color="#C62828")
+    title.pack(pady=10)
+    description=ctk.CTkLabel(page,text="Unable To Connect To The Server.\nPlease Make Sure The Server is Runnuing",font=("Arial",14),text_color="#7B8780",justify="center")
+    description.pack(pady=10)
+    status=ctk.CTkLabel(page,text="• SERVER OFFLINE")
+    status.pack(pady=15)
+    retry_btn=ctk.CTkButton(page,text="Retry Connection",width=200,height=45,fg_color="#26966B",hover_color="#207A57",font=("Arial",14,"bold"))
+    retry_btn.pack(pady=20)
+    return page,retry_btn,status
+def loading_page(win):
+    page=ctk.CTkFrame(win,fg_color="#10251F",corner_radius=2)
+    page.place(relx=0,rely=0,relwidth=1,relheight=1)
+    title=ctk.CTkLabel(page,text="IRAN POST",font=("Arial",32,"bold"),text_color="#65D6A1")
+    title.place(relx=0.5,rely=0.40,anchor="center")
+    subtitle=ctk.CTkLabel(page,text="ADMINISTRATION",font=("Arial",18,"bold"),text_color="#FFFFFF")
+    subtitle.place(relx=0.5,rely=0.47,anchor="center")
+    message=ctk.CTkLabel(page,text="Connecting to Server...",font=("Arial",15),text_color="#A8C8B7")
+    message.place(relx=0.5,rely=0.62,anchor="center")
+    progress=ctk.CTkProgressBar(page,width=250,height=6,progress_color="#65D6A1",fg_color="#24483B",mode="indeterminate")
+    progress.place(relx=0.5,rely=0.69,anchor="center")
+    progress.start()
+    return page,message,progress
